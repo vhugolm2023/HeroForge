@@ -9,6 +9,7 @@ package es.izquierdofp.heroforge.modelo;
  * @author victo
  */
 public class Personaje {
+
     private int id;
     private String nombre;
     private int claseId;
@@ -20,6 +21,29 @@ public class Personaje {
 
     public Personaje() {
     }
+
+    public Personaje(String nombre, int claseId, int nivel, int fuerza, int agilidad, int inteligencia, String avatar) {
+        this.nombre = nombre;
+        this.claseId = claseId;
+        this.nivel = nivel;
+        this.fuerza = fuerza;
+        this.agilidad = agilidad;
+        this.inteligencia = inteligencia;
+        this.avatar = avatar;
+    }
+
+    public Personaje(int id, String nombre, int claseId, int nivel, int fuerza, int agilidad, int inteligencia, String avatar) {
+        this.id = id;
+        this.nombre = nombre;
+        this.claseId = claseId;
+        this.nivel = nivel;
+        this.fuerza = fuerza;
+        this.agilidad = agilidad;
+        this.inteligencia = inteligencia;
+        this.avatar = avatar;
+    }
+    
+    
 
     public int getId() {
         return id;
@@ -84,7 +108,5 @@ public class Personaje {
     public void setAvatar(String avatar) {
         this.avatar = avatar;
     }
-    
-    
-    
+
 }
