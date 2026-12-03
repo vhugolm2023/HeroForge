@@ -31,7 +31,7 @@ public class ClaseDAO {
 
     }
 
-    public Clase obtenerPorId(int id) {
+    public Clase obtener(int id) {
         Clase c = null;
         try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement("select id, nombre from clase where id = ?")) {
             ps.setInt(1, id);
@@ -76,7 +76,7 @@ public class ClaseDAO {
         }
     }
 
-    public boolean eliminarPorId(int id) {
+    public boolean eliminar(int id) {
         try (Connection conn = DatabaseManager.getConnection(); PreparedStatement ps = conn.prepareStatement("DELETE from clase where id = ?")) {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
