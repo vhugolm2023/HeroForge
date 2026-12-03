@@ -4,6 +4,9 @@
  */
 package es.izquierdofp.heroforge.vista;
 
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+
 /**
  *
  * @author victo
@@ -23,6 +26,24 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PersonajeModeloTabla modelo = new PersonajeModeloTabla();
         jTable1.setModel(modelo);
         modelo.cargar();
+        jTable1.setAutoCreateRowSorter(true);
+
+        jTextField1.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                modelo.buscar(jTextField1.getText());
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                modelo.buscar(jTextField1.getText());
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                modelo.buscar(jTextField1.getText());
+            }
+        });
     }
 
     /**
@@ -38,6 +59,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jTextField1 = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
 
@@ -60,6 +82,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable1);
 
         jPanel1.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+        jPanel1.add(jTextField1, java.awt.BorderLayout.PAGE_START);
 
         jTabbedPane1.addTab("Personajes", jPanel1);
 
@@ -126,5 +149,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }

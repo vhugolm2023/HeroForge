@@ -68,4 +68,18 @@ public class PersonajeModeloTabla extends AbstractTableModel {
         return lista.get(fila);
     }
 
+    @Override
+    public Class<?> getColumnClass(int columna) {
+        if (columna >= 2) {
+            return Integer.class;
+        }
+        return String.class;
+    }
+    
+    public void buscar(String texto){
+        PersonajeDAO pdao= new PersonajeDAO();
+        lista = pdao.buscar(texto);
+        fireTableDataChanged();
+    }
+
 }
