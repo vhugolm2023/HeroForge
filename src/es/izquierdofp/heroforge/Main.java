@@ -4,11 +4,10 @@
  */
 package es.izquierdofp.heroforge;
 
-import es.izquierdofp.heroforge.datos.ClaseDAO;
+import com.formdev.flatlaf.FlatLightLaf;
 import java.sql.*;
 import es.izquierdofp.heroforge.datos.DatabaseManager;
-import es.izquierdofp.heroforge.datos.PersonajeDAO;
-import es.izquierdofp.heroforge.datos.RarezaDAO;
+import es.izquierdofp.heroforge.vista.VentanaPrincipal;
 
 /**
  *
@@ -19,15 +18,8 @@ public class Main {
     public static void main(String[] args) throws SQLException {
 
         DatabaseManager.inicializar();
-        PersonajeDAO pdao = new PersonajeDAO();
-        ClaseDAO cdao = new ClaseDAO();
-        RarezaDAO rdao = new RarezaDAO();
-        System.out.println("Personajes: " + pdao.contar());
-        System.out.println("Buscar jin: " + pdao.buscar("jin").size());
-        System.out.println("Personaje 1: " + pdao.obtener(1).getNombre());
-        System.out.println("Clases: " + cdao.contar());
-        System.out.println("Rarezas: " + rdao.contar());
-
+        FlatLightLaf.setup();
+        new VentanaPrincipal().setVisible(true);
     }
 
 }
