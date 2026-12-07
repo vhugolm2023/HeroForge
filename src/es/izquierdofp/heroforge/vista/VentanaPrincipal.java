@@ -6,6 +6,7 @@ package es.izquierdofp.heroforge.vista;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -15,6 +16,8 @@ import javax.swing.event.DocumentListener;
  * @author victo
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
+
+    private PersonajeModeloTabla modelo;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -26,7 +29,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setSize(1000, 650);
         setLocationRelativeTo(null);
 
-        PersonajeModeloTabla modelo = new PersonajeModeloTabla();
+        modelo = new PersonajeModeloTabla();
         jTable1.setModel(modelo);
         modelo.cargar();
         jTable1.setAutoCreateRowSorter(true);
@@ -77,6 +80,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenu3 = new javax.swing.JMenu();
         itemTemaOscuro = new javax.swing.JCheckBoxMenuItem();
         jMenu4 = new javax.swing.JMenu();
+        itemAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("HeroForge");
@@ -145,6 +149,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         itemNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         itemNuevo.setText("Nuevo");
+        itemNuevo.addActionListener(this::itemNuevoActionPerformed);
         jMenu2.add(itemNuevo);
 
         itemEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
@@ -170,6 +175,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jMenu4.setText("Ayuda");
         jMenu4.setToolTipText("");
+
+        itemAcercaDe.setText("Acerca de");
+        itemAcercaDe.addActionListener(this::itemAcercaDeActionPerformed);
+        jMenu4.add(itemAcercaDe);
+
         jMenuBar1.add(jMenu4);
 
         setJMenuBar(jMenuBar1);
@@ -189,6 +199,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }
         SwingUtilities.updateComponentTreeUI(this);
     }//GEN-LAST:event_itemTemaOscuroActionPerformed
+
+    private void itemAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemAcercaDeActionPerformed
+        JOptionPane.showMessageDialog(this, "HeroForge 1.0\nHugo López Martínez e Ilyes Ben Jaber", "Acerca de", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_itemAcercaDeActionPerformed
+
+    private void itemNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemNuevoActionPerformed
+        PersonajeDialogo dialogo = new PersonajeDialogo(this, true);
+        dialogo.setVisible(true);
+        if (dialogo.isGuardado()) {
+            modelo.buscar(jTextField1.getText());
+        }
+    }//GEN-LAST:event_itemNuevoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -216,6 +238,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem itemAcercaDe;
     private javax.swing.JMenuItem itemCatalogos;
     private javax.swing.JMenuItem itemEditar;
     private javax.swing.JMenuItem itemEliminar;
