@@ -4,6 +4,9 @@
  */
 package es.izquierdofp.heroforge.vista;
 
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLightLaf;
+import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -62,6 +65,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jTextField1 = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        itemExportarCSV = new javax.swing.JMenuItem();
+        itemSalir = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
+        itemNuevo = new javax.swing.JMenuItem();
+        itemEditar = new javax.swing.JMenuItem();
+        itemEliminar = new javax.swing.JMenuItem();
+        itemCatalogos = new javax.swing.JMenuItem();
+        jMenu3 = new javax.swing.JMenu();
+        itemTemaOscuro = new javax.swing.JCheckBoxMenuItem();
+        jMenu4 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("HeroForge");
@@ -94,7 +109,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
+            .addGap(0, 242, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Objetos", jPanel2);
@@ -107,15 +122,73 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
+            .addGap(0, 242, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Inventario", jPanel3);
 
         getContentPane().add(jTabbedPane1, java.awt.BorderLayout.CENTER);
 
+        jMenu1.setText("Archivo");
+
+        itemExportarCSV.setText("Exportar a CSV");
+        jMenu1.add(itemExportarCSV);
+
+        itemSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        itemSalir.setText("Salir");
+        itemSalir.addActionListener(this::itemSalirActionPerformed);
+        jMenu1.add(itemSalir);
+
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edición");
+
+        itemNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        itemNuevo.setText("Nuevo");
+        jMenu2.add(itemNuevo);
+
+        itemEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        itemEditar.setText("Editar");
+        jMenu2.add(itemEditar);
+
+        itemEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        itemEliminar.setText("Eliminar");
+        jMenu2.add(itemEliminar);
+
+        itemCatalogos.setText("Catálogos");
+        jMenu2.add(itemCatalogos);
+
+        jMenuBar1.add(jMenu2);
+
+        jMenu3.setText("Ver");
+
+        itemTemaOscuro.setText("Tema oscuro");
+        itemTemaOscuro.addActionListener(this::itemTemaOscuroActionPerformed);
+        jMenu3.add(itemTemaOscuro);
+
+        jMenuBar1.add(jMenu3);
+
+        jMenu4.setText("Ayuda");
+        jMenu4.setToolTipText("");
+        jMenuBar1.add(jMenu4);
+
+        setJMenuBar(jMenuBar1);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void itemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_itemSalirActionPerformed
+
+    private void itemTemaOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemTemaOscuroActionPerformed
+        if (itemTemaOscuro.isSelected()) {
+            FlatDarkLaf.setup();
+        } else {
+            FlatLightLaf.setup();
+        }
+        SwingUtilities.updateComponentTreeUI(this);
+    }//GEN-LAST:event_itemTemaOscuroActionPerformed
 
     /**
      * @param args the command line arguments
@@ -143,6 +216,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem itemCatalogos;
+    private javax.swing.JMenuItem itemEditar;
+    private javax.swing.JMenuItem itemEliminar;
+    private javax.swing.JMenuItem itemExportarCSV;
+    private javax.swing.JMenuItem itemNuevo;
+    private javax.swing.JMenuItem itemSalir;
+    private javax.swing.JCheckBoxMenuItem itemTemaOscuro;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
