@@ -8,6 +8,8 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import es.izquierdofp.heroforge.datos.PersonajeDAO;
 import es.izquierdofp.heroforge.modelo.Personaje;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
@@ -52,6 +54,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 modelo.buscar(jTextField1.getText());
             }
         });
+
+        jTable1.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                if (SwingUtilities.isRightMouseButton(e)) {
+                    int fila = jTable1.rowAtPoint(e.getPoint());
+                    if (fila >= 0) {
+                        jTable1.setRowSelectionInterval(fila, fila);
+                    }
+                }
+            }
+        });
     }
 
     /**
@@ -63,6 +77,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        popupTabla = new javax.swing.JPopupMenu();
+        popEditar = new javax.swing.JMenuItem();
+        popEliminar = new javax.swing.JMenuItem();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -84,6 +101,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenu4 = new javax.swing.JMenu();
         itemAcercaDe = new javax.swing.JMenuItem();
 
+        popEditar.setText("Editar");
+        popEditar.addActionListener(this::popEditarActionPerformed);
+        popupTabla.add(popEditar);
+
+        popEliminar.setText("Eliminar");
+        popEliminar.addActionListener(this::popEliminarActionPerformed);
+        popupTabla.add(popEliminar);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("HeroForge");
 
@@ -100,6 +125,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.setComponentPopupMenu(popupTabla);
         jScrollPane1.setViewportView(jTable1);
 
         jPanel1.add(jScrollPane1, java.awt.BorderLayout.CENTER);
@@ -248,6 +274,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_itemEliminarActionPerformed
 
+    private void popEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEditarActionPerformed
+        itemEditar.doClick();
+    }//GEN-LAST:event_popEditarActionPerformed
+
+    private void popEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEliminarActionPerformed
+        itemEliminar.doClick();
+    }//GEN-LAST:event_popEliminarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -294,5 +328,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JMenuItem popEditar;
+    private javax.swing.JMenuItem popEliminar;
+    private javax.swing.JPopupMenu popupTabla;
     // End of variables declaration//GEN-END:variables
 }
