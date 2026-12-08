@@ -2,3 +2,7 @@
 build/
 dist/
 nbproject/private/
+
+/entrada/
+/instalador-app/
+/instalador/
