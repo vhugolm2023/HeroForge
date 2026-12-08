@@ -9,11 +9,23 @@ package es.izquierdofp.heroforge.modelo;
  * @author victo
  */
 public class Rareza {
+
     private int id;
     private String nombre;
 
     public Rareza() {
     }
+
+    public Rareza(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public Rareza(int id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+    }
+    
+    
 
     public int getId() {
         return id;
@@ -30,7 +42,10 @@ public class Rareza {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-    
-    
-    
+
+    @Override
+    public String toString() {
+        return nombre;
+    }
+
 }

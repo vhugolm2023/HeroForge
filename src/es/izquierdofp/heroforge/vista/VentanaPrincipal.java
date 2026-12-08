@@ -198,6 +198,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenu2.add(itemEliminar);
 
         itemCatalogos.setText("Catálogos");
+        itemCatalogos.addActionListener(this::itemCatalogosActionPerformed);
         jMenu2.add(itemCatalogos);
 
         jMenuBar1.add(jMenu2);
@@ -339,6 +340,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
         }.execute();
     }//GEN-LAST:event_itemExportarCSVActionPerformed
+
+    private void itemCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCatalogosActionPerformed
+        CatalogosDialogo dialogo = new CatalogosDialogo(this, true);
+        dialogo.setVisible(true);
+        modelo.buscar(jTextField1.getText());
+    }//GEN-LAST:event_itemCatalogosActionPerformed
 
     /**
      * @param args the command line arguments
