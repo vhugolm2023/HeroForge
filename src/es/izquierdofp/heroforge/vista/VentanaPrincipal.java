@@ -10,10 +10,16 @@ import es.izquierdofp.heroforge.datos.PersonajeDAO;
 import es.izquierdofp.heroforge.modelo.Personaje;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -164,6 +170,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jMenu1.setText("Archivo");
 
         itemExportarCSV.setText("Exportar a CSV");
+        itemExportarCSV.addActionListener(this::itemExportarCSVActionPerformed);
         jMenu1.add(itemExportarCSV);
 
         itemSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
@@ -281,6 +288,57 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void popEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEliminarActionPerformed
         itemEliminar.doClick();
     }//GEN-LAST:event_popEliminarActionPerformed
+
+    private void itemExportarCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemExportarCSVActionPerformed
+        JFileChooser fc = new JFileChooser();
+        fc.setFileFilter(new FileNameExtensionFilter("Archivos CSV", "csv"));
+        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+        File fichero = fc.getSelectedFile();
+        if (!fichero.getName().toLowerCase().endsWith(".csv")) {
+            fichero = new File(fichero.getAbsolutePath() + ".csv");
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("\uFEFF");
+        for (int c = 0; c < jTable1.getColumnCount(); c++) {
+            if (c > 0) {
+                sb.append(";");
+            }
+            sb.append(jTable1.getColumnName(c));
+        }
+        sb.append("\n");
+        for (int f = 0; f < jTable1.getRowCount(); f++) {
+            for (int c = 0; c < jTable1.getColumnCount(); c++) {
+                if (c > 0) {
+                    sb.append(";");
+                }
+                sb.append(String.valueOf(jTable1.getValueAt(f, c)).replace(";", ","));
+            }
+            sb.append("\n");
+        }
+
+        final File destino = fichero;
+        final String texto = sb.toString();
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                Files.writeString(destino.toPath(), texto, StandardCharsets.UTF_8);
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    get();
+                    JOptionPane.showMessageDialog(VentanaPrincipal.this, "Exportado correctamente");
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(VentanaPrincipal.this, "No se ha podido exportar", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }.execute();
+    }//GEN-LAST:event_itemExportarCSVActionPerformed
 
     /**
      * @param args the command line arguments
