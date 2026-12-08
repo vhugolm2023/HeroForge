@@ -6,6 +6,8 @@ package es.izquierdofp.heroforge.vista;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import es.izquierdofp.heroforge.datos.PersonajeDAO;
+import es.izquierdofp.heroforge.modelo.Personaje;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
@@ -154,10 +156,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         itemEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         itemEditar.setText("Editar");
+        itemEditar.addActionListener(this::itemEditarActionPerformed);
         jMenu2.add(itemEditar);
 
         itemEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
         itemEliminar.setText("Eliminar");
+        itemEliminar.addActionListener(this::itemEliminarActionPerformed);
         jMenu2.add(itemEliminar);
 
         itemCatalogos.setText("Catálogos");
@@ -211,6 +215,38 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             modelo.buscar(jTextField1.getText());
         }
     }//GEN-LAST:event_itemNuevoActionPerformed
+
+    private void itemEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemEditarActionPerformed
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona un personaje", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Personaje p = modelo.getPersonaje(jTable1.convertRowIndexToModel(fila));
+        PersonajeDialogo dialogo = new PersonajeDialogo(this, true);
+        dialogo.setPersonaje(p);
+        dialogo.setVisible(true);
+        if (dialogo.isGuardado()) {
+            modelo.buscar(jTextField1.getText());
+        }
+    }//GEN-LAST:event_itemEditarActionPerformed
+
+    private void itemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemEliminarActionPerformed
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona un personaje", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Personaje p = modelo.getPersonaje(jTable1.convertRowIndexToModel(fila));
+        int respuesta = JOptionPane.showConfirmDialog(this, "¿Eliminar a " + p.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            if (new PersonajeDAO().eliminar(p.getId())) {
+                modelo.buscar(jTextField1.getText());
+            } else {
+                JOptionPane.showMessageDialog(this, "No se ha podido eliminar", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }//GEN-LAST:event_itemEliminarActionPerformed
 
     /**
      * @param args the command line arguments
