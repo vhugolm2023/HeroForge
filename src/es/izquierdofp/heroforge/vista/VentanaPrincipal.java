@@ -6,6 +6,7 @@ package es.izquierdofp.heroforge.vista;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import es.izquierdofp.heroforge.datos.EstadisticasDAO;
 import es.izquierdofp.heroforge.datos.PersonajeDAO;
 import es.izquierdofp.heroforge.modelo.Personaje;
 import java.awt.event.MouseAdapter;
@@ -13,6 +14,8 @@ import java.awt.event.MouseEvent;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -28,6 +31,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 public class VentanaPrincipal extends javax.swing.JFrame {
 
     private PersonajeModeloTabla modelo;
+    private String datosEstado = "";
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -41,6 +45,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         modelo = new PersonajeModeloTabla();
         jTable1.setModel(modelo);
+        modelo.addTableModelListener(e -> actualizarEstado());
         modelo.cargar();
         jTable1.setAutoCreateRowSorter(true);
 
@@ -72,6 +77,37 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 }
             }
         });
+
+        actualizarEstado();
+
+        jTable1.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizarEstado();
+            }
+        });
+
+        new javax.swing.Timer(1000, e -> mostrarEstado()).start();
+    }
+
+    private void actualizarEstado() {
+        int personajes = new PersonajeDAO().contar();
+        int objetos = 0;
+        for (int n : new EstadisticasDAO().objetosPorRareza().values()) {
+            objetos += n;
+        }
+        String peso = "-";
+        int fila = jTable1.getSelectedRow();
+        if (fila >= 0) {
+            Personaje p = modelo.getPersonaje(jTable1.convertRowIndexToModel(fila));
+            peso = new EstadisticasDAO().pesoTotal(p.getId()) + " kg";
+        }
+        datosEstado = "Personajes: " + personajes + "  |  Objetos: " + objetos + "  |  Peso del personaje: " + peso;
+        mostrarEstado();
+    }
+
+    private void mostrarEstado() {
+        String hora = new SimpleDateFormat("HH:mm:ss").format(new Date());
+        lblEstado.setText(datosEstado + "  |  " + hora);
     }
 
     /**
@@ -91,6 +127,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jTextField1 = new javax.swing.JTextField();
+        lblEstado = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jMenuBar1 = new javax.swing.JMenuBar();
@@ -136,6 +173,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jPanel1.add(jScrollPane1, java.awt.BorderLayout.CENTER);
         jPanel1.add(jTextField1, java.awt.BorderLayout.PAGE_START);
+
+        lblEstado.setText("jLabel1");
+        jPanel1.add(lblEstado, java.awt.BorderLayout.PAGE_END);
 
         jTabbedPane1.addTab("Personajes", jPanel1);
 
@@ -393,6 +433,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel lblEstado;
     private javax.swing.JMenuItem popEditar;
     private javax.swing.JMenuItem popEliminar;
     private javax.swing.JPopupMenu popupTabla;
