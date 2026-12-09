@@ -32,6 +32,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private PersonajeModeloTabla modelo;
     private String datosEstado = "";
+    private HabilidadModeloTabla modeloHabilidades;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -78,11 +79,25 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
         });
 
+        modeloHabilidades = new HabilidadModeloTabla();
+        javax.swing.JTable tablaHabilidades = new javax.swing.JTable(modeloHabilidades);
+        jPanel1.remove(jScrollPane1);
+        javax.swing.JSplitPane division = new javax.swing.JSplitPane(javax.swing.JSplitPane.VERTICAL_SPLIT, jScrollPane1, new javax.swing.JScrollPane(tablaHabilidades));
+        division.setResizeWeight(0.7);
+        jPanel1.add(division, java.awt.BorderLayout.CENTER);
+
         actualizarEstado();
 
         jTable1.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 actualizarEstado();
+                int fila = jTable1.getSelectedRow();
+                if (fila >= 0) {
+                    Personaje p = modelo.getPersonaje(jTable1.convertRowIndexToModel(fila));
+                    modeloHabilidades.cargar(p.getId());
+                } else {
+                    modeloHabilidades.vaciar();
+                }
             }
         });
 
