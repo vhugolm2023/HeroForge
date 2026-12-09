@@ -85,6 +85,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         javax.swing.JSplitPane division = new javax.swing.JSplitPane(javax.swing.JSplitPane.VERTICAL_SPLIT, jScrollPane1, new javax.swing.JScrollPane(tablaHabilidades));
         division.setResizeWeight(0.7);
         jPanel1.add(division, java.awt.BorderLayout.CENTER);
+        ((javax.swing.JScrollPane) division.getBottomComponent()).setBorder(javax.swing.BorderFactory.createTitledBorder("Habilidades del personaje"));
 
         actualizarEstado();
 
