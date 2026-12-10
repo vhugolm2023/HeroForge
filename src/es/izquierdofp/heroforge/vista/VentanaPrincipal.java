@@ -371,21 +371,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             fichero = new File(fichero.getAbsolutePath() + ".csv");
         }
 
+        javax.swing.JTable tabla = tablaActiva();
         StringBuilder sb = new StringBuilder();
         sb.append("\uFEFF");
-        for (int c = 0; c < jTable1.getColumnCount(); c++) {
+        for (int c = 0; c < tabla.getColumnCount(); c++) {
             if (c > 0) {
                 sb.append(";");
             }
-            sb.append(jTable1.getColumnName(c));
+            sb.append(tabla.getColumnName(c));
         }
         sb.append("\n");
-        for (int f = 0; f < jTable1.getRowCount(); f++) {
-            for (int c = 0; c < jTable1.getColumnCount(); c++) {
+        for (int f = 0; f < tabla.getRowCount(); f++) {
+            for (int c = 0; c < tabla.getColumnCount(); c++) {
                 if (c > 0) {
                     sb.append(";");
                 }
-                sb.append(String.valueOf(jTable1.getValueAt(f, c)).replace(";", ","));
+                sb.append(String.valueOf(tabla.getValueAt(f, c)).replace(";", ","));
             }
             sb.append("\n");
         }
@@ -411,6 +412,27 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }.execute();
     }//GEN-LAST:event_itemExportarCSVActionPerformed
 
+    private javax.swing.JTable tablaActiva() {
+        if (jTabbedPane1.getSelectedIndex() == 0) {
+            return jTable1;
+        }
+        return buscarTabla((java.awt.Container) jTabbedPane1.getSelectedComponent());
+    }
+
+    private javax.swing.JTable buscarTabla(java.awt.Container contenedor) {
+        for (java.awt.Component c : contenedor.getComponents()) {
+            if (c instanceof javax.swing.JTable) {
+                return (javax.swing.JTable) c;
+            }
+            if (c instanceof java.awt.Container) {
+                javax.swing.JTable t = buscarTabla((java.awt.Container) c);
+                if (t != null) {
+                    return t;
+                }
+            }
+        }
+        return null;
+    }
     private void itemCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemCatalogosActionPerformed
         CatalogosDialogo dialogo = new CatalogosDialogo(this, true);
         dialogo.setVisible(true);
