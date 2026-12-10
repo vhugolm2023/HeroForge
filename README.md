@@ -34,6 +34,11 @@ Estos son los requisitos necesarios según la forma de instalar HeroForge:
 
 1. Descargar el archivo `HeroForge-1.0.0-setup.exe` desde la sección **Releases** del repositorio.
 2. Abrir el archivo con doble clic. Es posible que aparezca un aviso de Windows SmartScreen porque el instalador no está firmado, pero no siempre ocurre. En caso de ocurrir, hay que pulsar **Más información** y después **Ejecutar de todas formas**.
+
+   ![Aviso de SmartScreen](capturas/smartscreen-1.png)
+
+   ![Botón Ejecutar de todas formas](capturas/smartscreen-2.png)
+
 3. Selecciona dónde quieres instalar el programa. La carpeta que aparece por defecto es `C:\Users\<usuario>\AppData\Local\Programs\HeroForge`.
 
    ![Carpeta de destino](capturas/instalador-1.png)
