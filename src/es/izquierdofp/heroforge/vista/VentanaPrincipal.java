@@ -107,6 +107,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jPanel2.setLayout(new java.awt.BorderLayout());
         jPanel2.add(panelObjetos);
 
+        PanelInventario panelInventario = new PanelInventario(this);
+        panelInventario.setAlCambiar(() -> actualizarEstado());
+        jPanel3.setLayout(new java.awt.BorderLayout());
+        jPanel3.add(panelInventario);
+
         new javax.swing.Timer(1000, e -> mostrarEstado()).start();
     }
 
