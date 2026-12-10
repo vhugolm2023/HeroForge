@@ -8,6 +8,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 import java.sql.*;
 import es.izquierdofp.heroforge.datos.DatabaseManager;
 import es.izquierdofp.heroforge.vista.VentanaPrincipal;
+import javax.swing.UIManager;
 
 /**
  *
@@ -19,6 +20,10 @@ public class Main {
 
         DatabaseManager.inicializar();
         FlatLightLaf.setup();
+        UIManager.put("OptionPane.yesButtonText", "Sí");
+        UIManager.put("OptionPane.noButtonText", "No");
+        UIManager.put("OptionPane.cancelButtonText", "Cancelar");
+        UIManager.put("OptionPane.okButtonText", "Aceptar");
         new VentanaPrincipal().setVisible(true);
     }
 
