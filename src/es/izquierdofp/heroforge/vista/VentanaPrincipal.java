@@ -102,6 +102,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
         });
 
+        PanelObjetos panelObjetos = new PanelObjetos(this);
+        panelObjetos.setAlCambiar(() -> actualizarEstado());
+        jPanel2.setLayout(new java.awt.BorderLayout());
+        jPanel2.add(panelObjetos);
+
         new javax.swing.Timer(1000, e -> mostrarEstado()).start();
     }
 
