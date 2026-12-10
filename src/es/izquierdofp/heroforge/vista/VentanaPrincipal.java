@@ -157,6 +157,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         itemCatalogos = new javax.swing.JMenuItem();
         jMenu3 = new javax.swing.JMenu();
         itemTemaOscuro = new javax.swing.JCheckBoxMenuItem();
+        itemFicha = new javax.swing.JMenuItem();
         jMenu4 = new javax.swing.JMenu();
         itemAcercaDe = new javax.swing.JMenuItem();
 
@@ -264,6 +265,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         itemTemaOscuro.setText("Tema oscuro");
         itemTemaOscuro.addActionListener(this::itemTemaOscuroActionPerformed);
         jMenu3.add(itemTemaOscuro);
+
+        itemFicha.setText("Ver ficha");
+        itemFicha.addActionListener(this::itemFichaActionPerformed);
+        jMenu3.add(itemFicha);
 
         jMenuBar1.add(jMenu3);
 
@@ -403,6 +408,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         modelo.buscar(jTextField1.getText());
     }//GEN-LAST:event_itemCatalogosActionPerformed
 
+    private void itemFichaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemFichaActionPerformed
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona un personaje");
+            return;
+        }
+        Personaje p = modelo.getPersonaje(jTable1.convertRowIndexToModel(fila));
+        FichaDialogo ficha = new FichaDialogo(this, true);
+        ficha.setPersonaje(p);
+        ficha.setVisible(true);
+    }//GEN-LAST:event_itemFichaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -434,6 +451,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem itemEditar;
     private javax.swing.JMenuItem itemEliminar;
     private javax.swing.JMenuItem itemExportarCSV;
+    private javax.swing.JMenuItem itemFicha;
     private javax.swing.JMenuItem itemNuevo;
     private javax.swing.JMenuItem itemSalir;
     private javax.swing.JCheckBoxMenuItem itemTemaOscuro;
