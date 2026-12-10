@@ -14,7 +14,7 @@ import javax.swing.*;
  * @author BOSS
  */
 public class HabilidadDialogo extends JDialog {
-    
+
     private final JTextField txtNombre = new JTextField(20);
     private final JSpinner spNivel = new JSpinner(new SpinnerNumberModel(1, 1, 5, 1));
     private final JTextArea txtDescripcion = new JTextArea(4, 20);
@@ -115,5 +115,5 @@ public class HabilidadDialogo extends JDialog {
         guardado = true;
         dispose();
     }
-    
+
 }
