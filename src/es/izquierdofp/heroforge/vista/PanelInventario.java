@@ -15,7 +15,7 @@ import javax.swing.*;
  * @author BOSS
  */
 public class PanelInventario extends JPanel {
-    
+
     private final Frame ventana;
     private final InventarioModeloTabla modelo = new InventarioModeloTabla();
     private final JTable tabla = new JTable(modelo);
@@ -131,5 +131,5 @@ public class PanelInventario extends JPanel {
             alCambiar.run();
         }
     }
-    
+
 }
