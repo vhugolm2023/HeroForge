@@ -10,9 +10,11 @@ IA utilizada: Claude.
 
 **Qué necesitába.** Un único archivo `HeroForge-1.0.jar` que funcione solo, sin la carpeta `lib/` al lado. El JAR que genera NetBeans no incluye FlatLaf ni el driver de SQLite.
 
-**Pregunta.** ```Cómo conseguir un único JAR con las dependencias dentro, sin la carpeta `lib/`, usando un objetivo `-post-jar` en `build.xml`. Se pegó el `build.xml` resultante y se confirmo que estaba correcto.```
+**Pregunta.** ```Cómo conseguir un único JAR con las dependencias dentro, sin la carpeta `lib/`, usando un objetivo `-post-jar` en `build.xml`. ```
 
-**Qué se usó.** Está en `build.xml`, justo antes de `</project>`:
+![Pregunta 1](capturas/pregunta1-ia.png)
+
+**Qué se usó.** Se pegó el `build.xml` resultante y se confirmo que estaba correcto. Está en `build.xml`, justo antes de `</project>`:
 
 ```xml
 <target name="-post-jar">
@@ -51,6 +53,8 @@ programa o archivo por lotes ejecutable.
 
 **Pregunta:** ```Cómo crear con `jpackage` una imagen de aplicación con nombre, versión, autor e icono propios a partir del JAR, y por qué la consola no reconocía el comando `jpackage`.```
 
+![Pregunta 2](capturas/pregunta2-ia.png)
+
 **Qué se usó.** Se copió el JAR a una carpeta `entrada` y se llamó a `jpackage` con su ruta completa (el JDK está en `C:\Program Files\Java\jdk-21.0.12.1`):
 
 ```
@@ -75,6 +79,8 @@ programa o archivo por lotes ejecutable.
 
 **Pregunta:** ```Qué herramienta usar para crear el instalador de Windows y cómo comprobar si WiX o Inno Setup estaban instalados en el equipo.```
 
+![Pregunta 3](capturas/pregunta3-ia.png)
+
 **Qué se usó.** Se eligió la app-image de `jpackage` más **Inno Setup**, que el enunciado permite (con `instalador.iss` en el repositorio). Inno Setup 6.7.3 se instaló con `winget` usando la fuente `winget` (se rechazó la fuente `msstore`, que pedía aceptar condiciones). El compilador quedó en `C:\Users\victo\AppData\Local\Programs\Inno Setup 6\ISCC.exe`.
 
 **Justificación.** WiX no estaba instalado y Inno Setup se instala con un solo comando y se configura con un script de texto, que se puede guardar en el repositorio. Se comprobó que `ISCC.exe` existe en esa ruta antes de seguir.
@@ -85,9 +91,11 @@ programa o archivo por lotes ejecutable.
 
 **Qué necesitába.** Un instalador con asistente que copie la aplicación, cree la entrada del menú Inicio, aparezca en Configuración → Aplicaciones y permita desinstalar.
 
-**Pregunta:** ```Cómo crear con Inno Setup un instalador a partir de la imagen de aplicación, con nombre, versión, autor, icono, entrada en el menú Inicio y desinstalador. La IA propuso un script.```
+**Pregunta:** ```Cómo crear con Inno Setup un instalador a partir de la imagen de aplicación, con nombre, versión, autor, icono, entrada en el menú Inicio y desinstalador. ```
 
-**Qué se usó.** El archivo `instalador.iss` del repositorio, tal cual quedó:
+![Pregunta 4](capturas/pregunta4-ia.png)
+
+**Qué se usó.** La IA propuso un script, el archivo `instalador.iss` del repositorio, tal cual quedó:
 
 ```
 [Setup]
@@ -147,6 +155,8 @@ Se compila con:
 **Qué necesitába.** Un icono `.ico` propio para el instalador y la aplicación.
 
 **Pregunta:** ```Se pidió un icono original para el instalador, que incluyera la H de HeroForge. Se pidió después que recordara a un personaje concreto de Solo Leveling; la ia no lo hizo, porque son personajes con derechos de autor, la ia me propuso un caballero de armadura genérico. Se escogió ese icono.```
+
+![Pregunta 5](capturas/pregunta5-ia.png)
 
 **Qué se usó.** Un icono generado con un script de Python con la librería Pillow: un casco de caballero dorado, con la letra H recortada, sobre un fondo azul oscuro. Se guardó como `recursos/heroforge.ico` (varios tamaños) y se usa en `jpackage` (`--icon`) y en `instalador.iss` (`SetupIconFile`).
 
