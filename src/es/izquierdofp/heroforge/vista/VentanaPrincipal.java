@@ -116,6 +116,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             panelObjetos.cargar();
             panelInventario.cargar();
         });
+        getContentPane().add(lblEstado, java.awt.BorderLayout.SOUTH);
 
         new javax.swing.Timer(1000, e -> mostrarEstado()).start();
     }
