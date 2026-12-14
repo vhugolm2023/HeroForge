@@ -13,7 +13,27 @@ Autores:
 
 ## 2. Capturas de la aplicación
 
+![Ventana principal, tema claro](capturas/ventana-clara.png)
 
+![Ventana principal, tema oscuro](capturas/ventana-oscura.png)
+
+![Pestaña Objetos](capturas/objetos.png)
+
+![Pestaña Inventario](capturas/inventario.png)
+
+![Diálogo de personaje](capturas/dialogo-personaje.png)
+
+![Diálogo de objeto](capturas/dialogo-objeto.png)
+
+![Diálogo de inventario](capturas/dialogo-inventario.png)
+
+![Diálogo de habilidad](capturas/dialogo-habilidad.png)
+
+![Diálogo de catálogos](capturas/dialogo-catalogos.png)
+
+![Confirmación al borrar](capturas/dialogo-confirmar.png)
+
+![Ficha del personaje](capturas/ficha-personaje.png)
 
 ---
 
@@ -91,7 +111,41 @@ El archivo JAR ya incluye las librerías necesarias (FlatLaf y el driver de SQLi
 
 ## 5. Uso básico
 
+Al abrir HeroForge aparece la ventana principal con tres pestañas: **Personajes**, **Objetos** e **Inventario**.
 
+### Personajes
+
+- **Crear uno nuevo:** menú **Edición → Nuevo**. Hay que rellenar el nombre, la clase, el nivel y los atributos.
+- **Editarlo o borrarlo:** seleccionarlo y usar **Edición → Editar** o **Eliminar**, o el clic derecho. Al borrar pide confirmación.
+- **Buscar:** el campo de búsqueda de arriba filtra la tabla mientras se escribe.
+- **Habilidades:** debajo de la tabla se ven las habilidades del personaje seleccionado. Se gestionan con los botones **Añadir**, **Editar** y **Quitar**.
+- **Ficha del personaje:** **Ver → Ver ficha** abre su ficha (avatar, atributos, habilidades e inventario), que se puede exportar a un archivo `.txt`.
+
+### Objetos
+
+Con **Nuevo**, **Editar** y **Eliminar** se gestionan los objetos. Los colores indican la rareza:
+
+| Color | Rareza |
+|---|---|
+| Gris | Común |
+| Azul | Rara |
+| Morado | Épica |
+| Naranja | Legendaria |
+
+### Inventario
+
+**Nuevo** añade un objeto a un personaje, con la cantidad y si está equipado. La barra muestra el peso que llevará.
+
+Reglas:
+
+- El peso máximo es la **Fuerza × 5**.
+- Solo se puede llevar equipada **un arma y una armadura**.
+- Un personaje no puede tener el mismo objeto dos veces.
+
+### Otras opciones
+
+- **Archivo → Exportar a CSV** guarda en un archivo la tabla de la pestaña que esté abierta.
+- **Ver → Tema oscuro** cambia entre el tema claro y el oscuro.
 
 ---
 

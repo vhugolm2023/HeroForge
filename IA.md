@@ -161,3 +161,45 @@ Se compila con:
 **Qué se usó.** Un icono generado con un script de Python con la librería Pillow: un casco de caballero dorado, con la letra H recortada, sobre un fondo azul oscuro. Se guardó como `recursos/heroforge.ico` (varios tamaños) y se usa en `jpackage` (`--icon`) y en `instalador.iss` (`SetupIconFile`).
 
 **Justificación.** Es un dibujo original, sin personajes ni marcas de terceros. Se comprobó que se ve en la ventana del instalador, en el menú Inicio y en Configuración → Aplicaciones.
+
+
+---
+
+### Usos de Ilyes Ben Jaber (ilyes-boss-06)
+
+#### Uso 6. Resolución de errores durante la distribución
+
+**Qué necesitaba.** Solucionar los errores que aparecieron durante las pruebas de generación y ejecución de la aplicación distribuida.
+
+**Pregunta.** `Cómo interpretar y solucionar los errores que aparecen al ejecutar la aplicación distribuida y cómo comprobar si están relacionados con el empaquetado o con las dependencias.`
+
+**Qué se usó.** Se utilizaron las explicaciones de la IA para identificar el origen de los errores y aplicar las correcciones necesarias en la configuración de distribución.
+
+**Justificación.**
+- Se utilizó la IA como ayuda para interpretar los mensajes de error.
+- Se revisaron las posibles causas relacionadas con las dependencias y la ejecución.
+- Se aplicaron las correcciones y se volvió a generar y ejecutar la distribución para comprobar que funcionaba.
+
+---
+
+#### Uso 7. Verificación de la aplicación instalada
+
+**Qué necesitaba.** Comprobar que la aplicación instalada arranca correctamente y conserva su acceso a la base de datos.
+
+**Pregunta.** `Cómo comprobar que la aplicación instalada arranca correctamente y conserva su acceso a la base de datos.`
+
+**Qué se usó.** Los pasos de comprobación que propuso la IA: instalar `HeroForge-1.0.0-setup.exe`, abrir la aplicación desde el menú Inicio, crear un objeto de prueba, cerrarla y volver a abrirla. También estos dos comandos de PowerShell:
+
+```powershell
+Get-Item "$env:USERPROFILE\.heroforge\heroforge.db" | Select-Object FullName, LastWriteTime
+Get-ChildItem "$env:LOCALAPPDATA\Programs\HeroForge" -Recurse -Filter *.db
+```
+
+**Resultado.**
+- La aplicación se instaló en `C:\Users\<usuario>\AppData\Local\Programs\HeroForge` y arrancó.
+- El objeto de prueba `Verificacion` seguía en la tabla después de cerrar y volver a abrir la aplicación.
+- La base de datos está en `C:\Users\<usuario>\.heroforge\heroforge.db` y no hay ningún archivo `.db` en la carpeta del programa.
+
+**Justificación.**
+- Se utilizó la IA como ayuda para realizar la comprobacion en powershell.
+- Se reviso de esa manera que funcionara la app como deberia.
