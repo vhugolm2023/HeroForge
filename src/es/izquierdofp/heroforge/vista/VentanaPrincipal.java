@@ -33,6 +33,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private PersonajeModeloTabla modelo;
     private String datosEstado = "";
     private PanelHabilidades panelHabilidades;
+    private PanelObjetos panelObjetos;
+    private PanelInventario panelInventario;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -101,15 +103,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             }
         });
 
-        PanelObjetos panelObjetos = new PanelObjetos(this);
+        panelObjetos = new PanelObjetos(this);
         panelObjetos.setAlCambiar(() -> actualizarEstado());
         jPanel2.setLayout(new java.awt.BorderLayout());
         jPanel2.add(panelObjetos);
 
-        PanelInventario panelInventario = new PanelInventario(this);
+        panelInventario = new PanelInventario(this);
         panelInventario.setAlCambiar(() -> actualizarEstado());
         jPanel3.setLayout(new java.awt.BorderLayout());
         jPanel3.add(panelInventario);
+        jTabbedPane1.addChangeListener(e -> {
+            panelObjetos.cargar();
+            panelInventario.cargar();
+        });
 
         new javax.swing.Timer(1000, e -> mostrarEstado()).start();
     }
@@ -209,11 +215,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 521, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 242, Short.MAX_VALUE)
+            .addGap(0, 287, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Objetos", jPanel2);
@@ -222,11 +228,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 521, Short.MAX_VALUE)
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 242, Short.MAX_VALUE)
+            .addGap(0, 287, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Inventario", jPanel3);
@@ -313,6 +319,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_itemAcercaDeActionPerformed
 
     private void itemNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemNuevoActionPerformed
+        if (jTabbedPane1.getSelectedIndex() == 1) {
+            panelObjetos.nuevo();
+            return;
+        }
+        if (jTabbedPane1.getSelectedIndex() == 2) {
+            panelInventario.nuevo();
+            return;
+        }
         PersonajeDialogo dialogo = new PersonajeDialogo(this, true);
         dialogo.setVisible(true);
         if (dialogo.isGuardado()) {
@@ -321,6 +335,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_itemNuevoActionPerformed
 
     private void itemEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemEditarActionPerformed
+        if (jTabbedPane1.getSelectedIndex() == 1) {
+            panelObjetos.editar();
+            return;
+        }
+        if (jTabbedPane1.getSelectedIndex() == 2) {
+            panelInventario.editar();
+            return;
+        }
         int fila = jTable1.getSelectedRow();
         if (fila < 0) {
             JOptionPane.showMessageDialog(this, "Selecciona un personaje", "Aviso", JOptionPane.WARNING_MESSAGE);
@@ -336,6 +358,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_itemEditarActionPerformed
 
     private void itemEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemEliminarActionPerformed
+        if (jTabbedPane1.getSelectedIndex() == 1) {
+            panelObjetos.eliminar();
+            return;
+        }
+        if (jTabbedPane1.getSelectedIndex() == 2) {
+            panelInventario.eliminar();
+            return;
+        }
         int fila = jTable1.getSelectedRow();
         if (fila < 0) {
             JOptionPane.showMessageDialog(this, "Selecciona un personaje", "Aviso", JOptionPane.WARNING_MESSAGE);
@@ -437,6 +467,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         CatalogosDialogo dialogo = new CatalogosDialogo(this, true);
         dialogo.setVisible(true);
         modelo.buscar(jTextField1.getText());
+        panelObjetos.cargar();
+        panelInventario.cargar();
     }//GEN-LAST:event_itemCatalogosActionPerformed
 
     private void itemFichaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemFichaActionPerformed
